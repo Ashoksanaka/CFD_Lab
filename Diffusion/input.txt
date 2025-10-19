@@ -1,0 +1,6 @@
+Thickness = 2
+thermal_conductivity = 0.5
+Uniform_Heat_Generation = 1000
+Temperature_A = 100
+Temperature_B = 200
+Number_of_nodes = 10
