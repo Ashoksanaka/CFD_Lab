@@ -1,0 +1,4 @@
+phi_0 = 1.0
+phi_L = 0.0
+number_of_cells = 5
+u = 2.5

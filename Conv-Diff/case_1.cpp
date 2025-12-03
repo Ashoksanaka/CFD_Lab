@@ -1,0 +1,188 @@
+
+
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+
+using namespace std;
+
+vector<double> gaussElimination(vector<vector<double>> &mat) {
+    int n = mat.size();
+
+    for (int k = 0; k < n; k++) {
+        
+        int i_max = k;
+        double v_max = fabs(mat[i_max][k]);
+        
+        for (int i = k + 1; i < n; i++) {
+            if (fabs(mat[i][k]) > v_max) {
+                v_max = fabs(mat[i][k]);
+                i_max = i;
+            }
+        }
+
+        if (fabs(mat[i_max][k]) < 1e-9) {
+            cerr << "Singular Matrix: No unique solution." << endl;
+            return vector<double>();
+        }
+
+        if (i_max != k) {
+            swap(mat[k], mat[i_max]);
+        }
+
+        for (int i = k + 1; i < n; i++) {
+            double factor = mat[i][k] / mat[k][k];
+            
+            for (int j = k; j <= n; j++) {
+                mat[i][j] -= mat[k][j] * factor;
+            }
+        }
+    }
+
+    vector<double> solution(n);
+    
+    for (int i = n - 1; i >= 0; i--) {
+        solution[i] = mat[i][n];
+        
+        for (int j = i + 1; j < n; j++) {
+            solution[i] -= mat[i][j] * solution[j];
+        }
+        
+        solution[i] /= mat[i][i];
+    }
+
+    return solution;
+}
+
+void solveConvectionDiffusion(double phi_A, double phi_B, int num_cells, double u) {
+    
+    double L = 1.0;
+    double rho = 1.0;
+    double Gamma = 0.1;
+    
+    double dx = L / num_cells;
+    double F = rho * u;
+    double D = Gamma / dx;
+    
+    cout << "Problem Parameters:" << endl;
+    cout << "L = " << L << " m, rho = " << rho << " kg/m³, Gamma = " << Gamma << " kg/m.s" << endl;
+    cout << "u = " << u << " m/s, F = " << F << ", D = " << D << endl;
+    cout << "dx = " << dx << " m, Number of cells = " << num_cells << endl;
+    cout << "Boundary conditions: phi_A = " << phi_A << ", phi_B = " << phi_B << endl << endl;
+    
+    int n = num_cells;
+    
+    vector<vector<double>> augmented(n, vector<double>(n + 1, 0.0));
+    
+    for (int i = 0; i < n; i++) {
+        
+        if (i == 0) { 
+            augmented[i][i] = 3.0 * D + F / 2.0;
+            augmented[i][i + 1] = -(D - F / 2.0);
+            augmented[i][n] = (2.0 * D + F) * phi_A;
+        }
+        else if (i == n - 1) { 
+            augmented[i][i - 1] = -(D + F / 2.0);
+            augmented[i][i] = 3.0 * D - F / 2.0;
+            augmented[i][n] = (2.0 * D - F) * phi_B;
+        }
+        else { 
+            augmented[i][i - 1] = -(D + F / 2.0);
+            augmented[i][i] = 2.0 * D;
+            augmented[i][i + 1] = -(D - F / 2.0);
+            augmented[i][n] = 0.0;
+        }
+    }
+    
+    vector<double> solution = gaussElimination(augmented);
+    
+    cout << "Solution:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "phi_" << (i + 1) << " = " << fixed << setprecision(4) << solution[i] << endl;
+    }
+    
+    ofstream outFile("output_case1.txt");
+    if (outFile.is_open()) {
+        outFile << "Convection-Diffusion Problem Solution (Case 1)" << endl;
+        outFile << "==============================================" << endl;
+        outFile << "Parameters: u = " << u << " m/s, " << num_cells << " cells" << endl << endl;
+        
+        outFile << "Results:" << endl;
+        for (int i = 0; i < n; i++) {
+            outFile << "phi_" << (i + 1) << " = " << fixed << setprecision(4) << solution[i] << endl;
+        }
+        outFile.close();
+        cout << "\nResults saved to output_case1.txt" << endl;
+    }
+}
+
+int main() {
+    
+    double phi_A;
+    double phi_B;
+    double u;
+    int num_cells;
+    
+    ifstream inFile("input_case1.txt");
+    
+    if (inFile.is_open()) {
+        cout << "Reading input parameters from input_case1.txt..." << endl;
+        
+        string line;
+        
+        while (getline(inFile, line)) {
+            stringstream ss(line);
+            string key;
+            
+            ss >> key;
+            
+            if (key == "phi_0") {
+                string equals;
+                ss >> equals >> phi_A;
+            }
+            else if (key == "phi_L") {
+                string equals;
+                ss >> equals >> phi_B;
+            }
+            else if (key == "number_of_cells") {
+                string equals;
+                ss >> equals >> num_cells;
+            }
+            else if (key == "u") {
+                string equals;
+                ss >> equals >> u;
+            }
+        }
+        
+        inFile.close();
+        cout << "Successfully read input parameters from input_case1.txt" << endl;
+    }
+    else {
+        cout << "Input file not found. Using default values for Case 1." << endl;
+        
+        phi_A = 1.0;
+        phi_B = 0.0;
+        num_cells = 5;
+        u = 0.1;
+        
+        ofstream createFile("input_case1.txt");
+        if (createFile.is_open()) {
+            createFile << "phi_0 = 1.0" << endl;
+            createFile << "phi_L = 0.0" << endl;
+            createFile << "number_of_cells = 5" << endl;
+            createFile << "u = 0.1" << endl;
+            createFile.close();
+            cout << "Created input_case1.txt with default values." << endl;
+        }
+        else {
+            cout << "Warning: Could not create input_case1.txt file." << endl;
+        }
+    }
+    
+    solveConvectionDiffusion(phi_A, phi_B, num_cells, u);
+    
+    return 0;
+}
