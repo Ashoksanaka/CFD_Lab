@@ -1,0 +1,66 @@
+Starting SIMPLE iterations...
+
+Iter    1: max Δu = 1.693186e+00
+Iter    2: max Δu = 4.238415e-02
+Iter    3: max Δu = 3.373909e-02
+Iter    4: max Δu = 2.685738e-02
+Iter    5: max Δu = 2.138042e-02
+Iter    6: max Δu = 1.701927e-02
+Iter    7: max Δu = 1.354790e-02
+Iter    8: max Δu = 1.078415e-02
+Iter    9: max Δu = 8.585930e-03
+Iter   10: max Δu = 6.833076e-03
+Iter   11: max Δu = 5.439758e-03
+Iter   12: max Δu = 4.330635e-03
+Iter   13: max Δu = 3.448486e-03
+Iter   14: max Δu = 2.743721e-03
+Iter   15: max Δu = 2.184868e-03
+Iter   16: max Δu = 1.738548e-03
+Iter   17: max Δu = 1.384735e-03
+Iter   18: max Δu = 1.101494e-03
+Iter   19: max Δu = 8.773804e-04
+Iter   20: max Δu = 6.990433e-04
+Iter   21: max Δu = 5.550385e-04
+Iter   22: max Δu = 4.425049e-04
+Iter   23: max Δu = 3.528595e-04
+Iter   24: max Δu = 2.794266e-04
+Iter   25: max Δu = 2.231598e-04
+Iter   26: max Δu = 1.783371e-04
+Iter   27: max Δu = 1.411438e-04
+Iter   28: max Δu = 1.125336e-04
+Iter   29: max Δu = 8.964539e-05
+Iter   30: max Δu = 7.152557e-05
+Iter   31: max Δu = 5.722046e-05
+Iter   32: max Δu = 4.482269e-05
+Iter   33: max Δu = 3.623962e-05
+Iter   34: max Δu = 2.861023e-05
+Iter   35: max Δu = 2.384186e-05
+Iter   36: max Δu = 1.811981e-05
+Iter   37: max Δu = 1.525879e-05
+Iter   38: max Δu = 1.239777e-05
+Iter   39: max Δu = 9.536743e-06
+Iter   40: max Δu = 7.629395e-06
+Iter   41: max Δu = 5.722046e-06
+Iter   42: max Δu = 4.768372e-06
+Iter   43: max Δu = 3.814697e-06
+Iter   44: max Δu = 2.861023e-06
+Iter   45: max Δu = 1.907349e-06
+Iter   46: max Δu = 1.907349e-06
+Iter   47: max Δu = 1.907349e-06
+Iter   48: max Δu = 9.536743e-07
+
+Converged in 48 iterations.
+
+Final velocities:
+u[1] = 10.000000
+u[2] = 9.900986
+u[3] = 9.803917
+u[4] = 9.708734
+u[5] = 9.615380
+
+Final pressures:
+p[0] = 1.029013
+p[1] = -0.871970
+p[2] = 0.324112
+p[3] = -1.384621
+p[4] = 0.000000

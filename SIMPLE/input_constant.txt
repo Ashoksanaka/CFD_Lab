@@ -1,0 +1,7 @@
+number_of_velocity_faces = 5
+d = 1.0
+u_in = 10.0
+p_out = 0.0
+tolerance = 1e-6
+max_iterations = 2000
+

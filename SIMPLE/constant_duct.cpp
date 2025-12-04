@@ -1,22 +1,54 @@
 #include <cstdio>
 #include <cmath>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <iomanip>
 
 #define MAXN 200   /* maximum number of velocity faces */
 
 int main() {
     int N;
+    float d, u_in, p_out, tol;
+    int maxIter;
 
-    printf("Enter number of velocity faces N (max %d): ", MAXN);
-    scanf("%d", &N);
-
-    if (N < 3 || N > MAXN) {
-        printf("N must be between 3 and %d.\n", MAXN);
+    /* Read parameters from input file */
+    std::ifstream infile("input_constant.txt");
+    if (!infile.is_open()) {
+        fprintf(stderr, "Error: Cannot open input file 'input_constant.txt'\n");
         return 1;
     }
 
-    float d = 1.0f;
-    float u_in = 10.0f;
-    float p_out = 0.0f;
+    std::string line;
+    while (std::getline(infile, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        
+        std::istringstream iss(line);
+        std::string key, equals;
+        float val;
+        
+        if (iss >> key >> equals >> val && equals == "=") {
+            if (key == "number_of_velocity_faces") N = static_cast<int>(val);
+            else if (key == "d") d = val;
+            else if (key == "u_in") u_in = val;
+            else if (key == "p_out") p_out = val;
+            else if (key == "tolerance") tol = val;
+            else if (key == "max_iterations") maxIter = static_cast<int>(val);
+        }
+    }
+    infile.close();
+
+    if (N < 3 || N > MAXN) {
+        fprintf(stderr, "Error: N must be between 3 and %d.\n", MAXN);
+        return 1;
+    }
+
+    /* Open output file */
+    std::ofstream outfile("output_constant.txt");
+    if (!outfile.is_open()) {
+        fprintf(stderr, "Error: Cannot open output file 'output_constant.txt'\n");
+        return 1;
+    }
 
     /* Declare all arrays statically */
     float u[MAXN + 1];     /* u[1..N] */
@@ -36,14 +68,12 @@ int main() {
         p[i] = 0.0f;
     p[N-1] = p_out;
 
-    float tol = 1e-6f;
     float diff = 1.0f;
-    int maxIter = 2000;
     int iter = 0;
 
     int K = N - 1;  /* number of unknown p' values (last one is zero) */
 
-    printf("\nStarting SIMPLE iterations...\n");
+    outfile << "Starting SIMPLE iterations...\n\n";
 
     while (diff > tol && iter < maxIter) {
         iter++;
@@ -108,19 +138,22 @@ int main() {
 
         diff = diff_local;
 
-        printf("Iter %4d: max Δu = %.6e\n", iter, diff);
+        outfile << "Iter " << std::setw(4) << iter << ": max Δu = " 
+                << std::scientific << std::setprecision(6) << diff << "\n";
     }
 
-    printf("\nConverged in %d iterations.\n\n", iter);
+    outfile << "\nConverged in " << iter << " iterations.\n\n";
 
-    printf("Final velocities:\n");
+    outfile << "Final velocities:\n";
+    outfile << std::fixed << std::setprecision(6);
     for (int i = 1; i <= N; i++)
-        printf("u[%d] = %.6f\n", i, u[i]);
+        outfile << "u[" << i << "] = " << u[i] << "\n";
 
-    printf("\nFinal pressures:\n");
+    outfile << "\nFinal pressures:\n";
     for (int i = 0; i < N; i++)
-        printf("p[%d] = %.6f\n", i, p[i]);
+        outfile << "p[" << i << "] = " << p[i] << "\n";
 
+    outfile.close();
     return 0;
 }
 

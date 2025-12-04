@@ -1,0 +1,20 @@
+Starting SIMPLE iterations...
+
+Iter    1: max Δu = 2.000000e+00
+Iter    2: max Δu = 0.000000e+00
+
+Converged in 2 iterations.
+
+Final velocities:
+u[1] = 10.000000
+u[2] = 10.000000
+u[3] = 10.000000
+u[4] = 10.000000
+u[5] = 10.000000
+
+Final pressures:
+p[0] = 2.000000
+p[1] = 0.000000
+p[2] = 1.000000
+p[3] = -1.000000
+p[4] = 0.000000
